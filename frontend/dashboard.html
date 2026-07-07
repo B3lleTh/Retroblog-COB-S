@@ -174,7 +174,7 @@
       document.getElementById('user-id').textContent    = session.user.id
     }
 
-    // Logout real: revoca el refresh token en el backend y limpia sesión local
+    // Logout: revoca el refresh token y limpia sesión local
     document.getElementById('btn-logout').addEventListener('click', () => {
       Auth.logout()
     })
