@@ -10,7 +10,7 @@ const app = express()
 // CORS: mismos orígenes que el auth-service
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+    if (!origin || /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(origin)) {
       return callback(null, true)
     }
     callback(new Error('Not allowed by CORS'))
