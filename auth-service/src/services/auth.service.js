@@ -14,18 +14,14 @@ const generateOTP = () => crypto.randomInt(100000, 999999).toString()
 
 // ─── REGISTRO ─────────────────────────────────────────────────────────────────
 const register = async ({ email, password, name }) => {
-  console.log('[register] start', email)
   const existing = await prisma.user.findUnique({ where: { email } })
-  console.log('[register] findUnique done')
   if (existing) throw new Error('EMAIL_IN_USE')
 
   const hashedPassword = await bcrypt.hash(password, 12)
-  console.log('[register] bcrypt done')
 
   const user = await prisma.user.create({
     data: { email, password: hashedPassword, name }
   })
-  console.log('[register] user created', user.id)
 
   const code = generateOTP()
   const expiresAt = new Date(Date.now() + 15 * 60 * 1000)
@@ -33,10 +29,8 @@ const register = async ({ email, password, name }) => {
   await prisma.verifyCode.create({
     data: { code, userId: user.id, expiresAt }
   })
-  console.log('[register] verifyCode created')
 
   await sendVerificationEmail(email, name, code)
-  console.log('[register] email sent')
 
   return { message: 'Registro exitoso. Revisa tu email para verificar tu cuenta.' }
 }
@@ -60,7 +54,24 @@ const verifyEmail = async ({ email, code }) => {
     prisma.verifyCode.delete({ where: { userId: user.id } })
   ])
 
-  return { message: 'Email verificado exitosamente. Ya puedes iniciar sesión.' }
+  // Login automático: generar tokens igual que en login()
+  const accessToken = generateAccessToken(user)
+  const refreshToken = generateRefreshToken(user)
+
+  await prisma.refreshToken.create({
+    data: {
+      token: refreshToken,
+      userId: user.id,
+      expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
+    }
+  })
+
+  return {
+    message: 'Email verificado exitosamente.',
+    accessToken,
+    refreshToken,
+    user: { id: user.id, email: user.email, name: user.name }
+  }
 }
 
 // ─── LOGIN ────────────────────────────────────────────────────────────────────
