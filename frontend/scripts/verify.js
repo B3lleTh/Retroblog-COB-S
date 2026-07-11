@@ -1,4 +1,4 @@
- let userEmail = ''
+let userEmail = ''
     let resendCooldown = null
 
     // ── Init ──────────────────────────────────────────────────────────
@@ -140,11 +140,14 @@
           return
         }
 
-        showAlert('¡Cuenta verificada! Redirigiendo al login...', 'ok')
+        // El backend ahora devuelve accessToken/refreshToken/user tras verificar
+        Auth.saveSession(data)
+
+        showAlert('¡Cuenta verificada! Redirigiendo al Dashboard', 'ok')
         sessionStorage.removeItem('bp_pending_email')
 
         setTimeout(() => {
-          window.location.href = 'login.html'
+          window.location.href = 'dashboard.html'
         }, 1800)
 
       } catch {

@@ -1,43 +1,26 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Blog Platform — Verificar cuenta</title>
+  <title>COBS — Verify Account</title>
   <link rel="stylesheet" href="styles/verify.css" />   
 </head>
 <body>
 
   <div class="wrapper">
 
-    <div class="brand">
-      <div class="brand-mark">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0
-                   2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
-        </svg>
-      </div>
-      <span class="brand-name">Blog Platform</span>
-    </div>
 
     <div class="card">
 
-      <div class="email-icon-wrap">
-        <div class="email-icon">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0
-                     2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-          </svg>
-        </div>
-      </div>
+    
 
-      <h1 class="card-title">Revisa tu email</h1>
+      <h1 class="card-title">Check your email</h1>
       <p class="card-sub" id="email-hint">
-        Te enviamos un código de 6 dígitos a<br>
-        <strong id="email-display">tu email</strong>
+        We sent a verification code to<br>
+        <strong id="email-display">your email</strong>
       </p>
 
-      <!-- OTP inputs individuales para mejor UX -->
       <div class="otp-row" id="otp-row">
         <input class="otp-input" type="text" inputmode="numeric"
                maxlength="1" id="otp-0" autocomplete="one-time-code" />
@@ -55,16 +38,16 @@
 
       <button class="btn-primary" id="btn-verify" onclick="doVerify()">
         <span class="spinner" id="spin-verify"></span>
-        <span>Verificar cuenta</span>
+        <span>Verify account</span>
       </button>
 
       <div class="alert" id="alert-verify"></div>
 
       <div class="actions-row">
-        <button class="link-btn muted" onclick="goBack()">← Volver</button>
+        <button class="link-btn muted" onclick="goBack()">← Go back</button>
         <span>
           <button class="link-btn accent" id="btn-resend" onclick="doResend()">
-            Reenviar código
+            Resend code
           </button>
           <span id="resend-timer" style="display:none"></span>
         </span>
