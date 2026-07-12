@@ -444,3 +444,22 @@ body {
     padding: 0;
   }
 }
+
+
+/* Botón principal ahora usa tu naranja de marca en vez de blanco puro */
+.action-button {
+  background-color: var(--primary);
+  border: 1px solid var(--primary);
+  color: #ffffff;
+}
+
+.action-button:hover {
+  background-color: transparent;
+  color: var(--primary);
+}
+
+/* Checkmarks de fuerza de contraseña en naranja al cumplirse */
+.security-criterion.valid .criterion-icon-box {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}

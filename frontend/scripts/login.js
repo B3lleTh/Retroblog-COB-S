@@ -34,6 +34,35 @@ function clearAlert(id) {
 }
 
 /* ─────────────────────────────────────────────
+       TOAST
+    ───────────────────────────────────────────── */
+function showToast(message) {
+  let container = document.querySelector('.toast-container');
+  if (!container) {
+    container = document.createElement('div');
+    container.className = 'toast-container';
+    document.body.appendChild(container);
+  }
+
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.innerHTML = `
+    <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="12" y1="8" x2="12" y2="12"/>
+      <line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    <span>${message}</span>
+  `;
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.classList.add('leaving');
+    toast.addEventListener('animationend', () => toast.remove());
+  }, 3200);
+}
+
+/* ─────────────────────────────────────────────
        LOADING
     ───────────────────────────────────────────── */
 function setLoading(btnId, spId, on) {
@@ -86,7 +115,7 @@ function validateEmail(inputId, fieldId) {
 }
 
 /* ─────────────────────────────────────────────
-       PASSWORD RULES
+       PASSWORD RULES  (indicador de fuerza)
     ───────────────────────────────────────────── */
 const RULES = {
   "rule-len": (v) => v.length >= 8,
@@ -99,9 +128,9 @@ function onPwInput(val) {
   const rulesEl = document.getElementById("pw-rules");
   rulesEl.classList.toggle("visible", val.length > 0);
   Object.entries(RULES).forEach(([id, fn]) => {
-    document.getElementById(id).classList.toggle("ok", fn(val));
+    // FIX: usar "valid" para que coincida con loginDesign.css
+    document.getElementById(id).classList.toggle("valid", fn(val));
   });
-  // live valid/invalid on the input
   const inp = document.getElementById("r-pw");
   if (val.length === 0) {
     inp.classList.remove("valid", "invalid");
@@ -158,30 +187,32 @@ async function apiPost(path, body) {
 }
 
 /* ─────────────────────────────────────────────
-       LOGIN
+       LOGIN  (única definición — el toast se
+       dispara ANTES de mandar el form, si faltan
+       campos)
     ───────────────────────────────────────────── */
 async function doLogin() {
   clearAlert("al-login");
+
+  const emailVal = document.getElementById("l-email").value.trim();
+  const pwVal = document.getElementById("l-pw").value;
+
   const emailOk = validateEmail("l-email", "f-l-email");
   const pwOk = validateRequired("l-pw", "f-l-pw", "Ingresa tu contraseña.");
 
-  // Force-show errors on empty even if no blur happened
-  if (!document.getElementById("l-email").value.trim())
-    fieldErr("l-email", "f-l-email", "El email es requerido.");
-  if (!document.getElementById("l-pw").value)
-    fieldErr("l-pw", "f-l-pw", "Ingresa tu contraseña.");
+  if (!emailVal) fieldErr("l-email", "f-l-email", "El email es requerido.");
+  if (!pwVal) fieldErr("l-pw", "f-l-pw", "Ingresa tu contraseña.");
 
-  if (
-    !document.getElementById("l-email").value.trim() ||
-    !document.getElementById("l-pw").value
-  )
+  if (!emailVal || !pwVal) {
+    showToast("Missing fields — fill in your email and password to continue");
     return;
+  }
 
   setLoading("btn-login", "sp-login", true);
   try {
     const { ok, data } = await apiPost("/auth/login", {
-      email: document.getElementById("l-email").value.trim(),
-      password: document.getElementById("l-pw").value,
+      email: emailVal,
+      password: pwVal,
     });
     if (!ok) {
       showAlert("al-login", data.error || "No se pudo iniciar sesión.", "err");
@@ -206,7 +237,6 @@ async function doRegister() {
   const emailVal = document.getElementById("r-email").value.trim();
   const pwVal = document.getElementById("r-pw").value;
 
-  // Trigger all validations to show errors
   const n = nameVal
     ? fieldOk("r-name", "f-r-name")
     : fieldErr("r-name", "f-r-name", "El nombre es requerido.");
@@ -223,6 +253,7 @@ async function doRegister() {
 
   if (!n || !e || !p) {
     if (pwVal) document.getElementById("pw-rules").classList.add("visible");
+    showToast("Missing fields — check the highlighted inputs");
     return;
   }
 

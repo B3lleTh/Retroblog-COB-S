@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard</title>
+<title>Dashboard - COBS</title>
 <link rel="stylesheet" href="styles/dashboardRoot.css">
 <link rel="stylesheet" href="styles/dashboardDesign.css">
 </head>
@@ -14,30 +14,30 @@
   <!-- ===================== SIDEBAR ===================== -->
   <aside class="sidebar">
     <div class="brand-block">
-      <span class="brand-mark">Retroblog</span>
+      <span class="brand-mark">COB'S - Blog App</span>
     </div>
 
     <nav class="nav-block">
       <button class="nav-item active" id="tab-welcome" onclick="switchDashboardTab('welcome')">
-        <span>Inicio</span>
+        <span>Home</span>
       </button>
       <button class="nav-item" id="tab-workspace" onclick="switchDashboardTab('workspace')">
         <span>Workspace</span>
       </button>
       <button class="nav-item" id="tab-settings" onclick="switchDashboardTab('settings')">
-        <span>Ajustes</span>
+        <span>Settings</span>
       </button>
     </nav>
 
     <div class="user-block">
       <div class="avatar" id="avatar-letters">--</div>
       <div class="user-info">
-        <p class="user-name" id="user-name-side">Cargando...</p>
+        <p class="user-name" id="user-name-side">Loading...</p>
         <p class="user-email" id="user-email-side"></p>
       </div>
     </div>
 
-    <button class="btn-logout" id="btn-logout" onclick="doLogout()">Cerrar sesión</button>
+    <button class="btn-logout" id="btn-logout" onclick="doLogout()">Log out</button>
   </aside>
 
   <!-- ===================== MAIN ===================== -->
@@ -46,28 +46,28 @@
     <!-- VIEW: WELCOME -->
     <section class="view active" id="view-welcome">
       <header class="view-header">
-        <h1>Hola, <span id="user-name">...</span></h1>
-        <p class="view-sub">Este es tu panel de control. Desde aquí puedes ir a tu workspace o ajustar tu cuenta.</p>
+        <h1>Hi, <span id="user-name">...</span></h1>
+        <p class="view-sub">This is your control panel. From here you can go to your workspace or adjust your account.</p>
       </header>
 
       <div class="stat-row">
         <div class="stat-card">
-          <span class="stat-label">Posts totales</span>
+          <span class="stat-label">Total posts</span>
           <span class="stat-value" id="stat-total">0</span>
         </div>
         <div class="stat-card">
-          <span class="stat-label">Publicados</span>
+          <span class="stat-label">Published</span>
           <span class="stat-value" id="stat-published">0</span>
         </div>
         <div class="stat-card">
-          <span class="stat-label">Borradores</span>
+          <span class="stat-label">Drafts</span>
           <span class="stat-value" id="stat-drafts">0</span>
         </div>
       </div>
 
       <div class="quick-actions">
-        <button class="btn-primary" onclick="switchDashboardTab('workspace')">Ir a Workspace</button>
-        <button class="btn-secondary" onclick="switchDashboardTab('settings')">Ver Ajustes</button>
+        <button class="btn-primary" onclick="switchDashboardTab('workspace')">Go to Workspace</button>
+        <button class="btn-secondary" onclick="switchDashboardTab('settings')">View Settings</button>
       </div>
     </section>
 
@@ -75,31 +75,31 @@
     <section class="view" id="view-workspace">
       <header class="view-header">
         <h1>Workspace</h1>
-        <p class="view-sub">Tus posts. Crea, edita o elimina desde aquí.</p>
+        <p class="view-sub">Your posts. Create, edit, or delete them here.</p>
       </header>
 
       <div class="workspace-toolbar">
-        <input type="text" id="post-title-input" placeholder="Título del nuevo post" class="input-text">
-        <button class="btn-primary" onclick="createPost()">+ Nuevo post</button>
+        <input type="text" id="post-title-input" placeholder="New post title" class="input-text">
+        <button class="btn-primary" onclick="createPost()">+ New post</button>
       </div>
 
       <div class="post-list" id="post-list">
-        <!-- posts inyectados por JS -->
+        <!-- posts injected by JS -->
       </div>
 
-      <p class="empty-state" id="empty-state">Aún no tienes posts. Crea el primero arriba.</p>
+      <p class="empty-state" id="empty-state">You don't have any posts yet. Create your first one above.</p>
     </section>
 
     <!-- VIEW: SETTINGS -->
     <section class="view" id="view-settings">
       <header class="view-header">
-        <h1>Ajustes</h1>
-        <p class="view-sub">Información de tu cuenta.</p>
+        <h1>Settings</h1>
+        <p class="view-sub">Your account information.</p>
       </header>
 
       <div class="settings-block">
         <div class="settings-row">
-          <span class="settings-label">Nombre</span>
+          <span class="settings-label">Name</span>
           <span class="settings-value" id="settings-name">-</span>
         </div>
         <div class="settings-row">
@@ -107,7 +107,7 @@
           <span class="settings-value" id="settings-email">-</span>
         </div>
         <div class="settings-row">
-          <span class="settings-label">ID de cuenta</span>
+          <span class="settings-label">Account ID</span>
           <span class="settings-value mono" id="user-id">-</span>
         </div>
       </div>
@@ -115,9 +115,9 @@
       <div class="settings-block">
         <label class="settings-toggle">
           <input type="checkbox" id="remember-session-toggle">
-          <span>Recordar sesión en este dispositivo</span>
+          <span>Remember session on this device</span>
         </label>
-        <p class="settings-hint">Si lo desactivas, se te pedirá verificar por código cada vez que inicies sesión.</p>
+        <p class="settings-hint">If you disable this, you'll be asked to verify with a code every time you log in.</p>
       </div>
     </section>
 

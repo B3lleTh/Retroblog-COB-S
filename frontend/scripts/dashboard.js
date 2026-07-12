@@ -5,9 +5,6 @@ const session = Auth.getSession()
 const user = session ? session.user : null
 
 // ── Detectar suspensión/cierre de PC ──────────────────────────────
-// Guardamos un timestamp de "última actividad". Si al volver a
-// enfocar la pestaña pasó demasiado tiempo (PC suspendida/apagada),
-// se cierra la sesión y se manda a login.
 const MAX_INACTIVITY_MS = 30 * 60 * 1000 // 30 min
 
 function touchActivity() {
@@ -34,21 +31,36 @@ document.addEventListener('visibilitychange', () => {
 touchActivity()
 checkInactivity()
 
+// ── Avatar: initials + consistent hash-based color ─────────────────
+function getInitials(nameOrEmail) {
+  if (!nameOrEmail) return '?'
+  const parts = nameOrEmail.trim().split(/\s+/)
+  const first = parts[0]?.[0] || ''
+  const last = parts.length > 1 ? parts[parts.length - 1][0] : (parts[0]?.[1] || '')
+  return (first + last).toUpperCase()
+}
+
+function getAvatarColor(seed) {
+  let hash = 0
+  for (let i = 0; i < seed.length; i++) {
+    hash = seed.charCodeAt(i) + ((hash << 5) - hash)
+  }
+  const hue = Math.abs(hash) % 360
+  return `hsl(${hue}, 55%, 28%)`
+}
+
 // ── Poblar datos del usuario ──────────────────────────────────────
 window.addEventListener('DOMContentLoaded', () => {
   if (!user) return
 
-  const initials = (user.name || user.email || '?')
-    .trim()
-    .split(' ')
-    .map(w => w[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase()
+  const displayName = user.name || user.email || '?'
+  const avatarEl = document.getElementById('avatar-letters')
 
-  document.getElementById('avatar-letters').textContent = initials
-  document.getElementById('user-name').textContent = user.name || user.email
-  document.getElementById('user-name-side').textContent = user.name || user.email
+  avatarEl.textContent = getInitials(displayName)
+  avatarEl.style.background = getAvatarColor(displayName)
+
+  document.getElementById('user-name').textContent = displayName
+  document.getElementById('user-name-side').textContent = displayName
   document.getElementById('user-email-side').textContent = user.email
   document.getElementById('settings-name').textContent = user.name || '-'
   document.getElementById('settings-email').textContent = user.email
@@ -152,10 +164,10 @@ function renderPosts(posts) {
         <span class="post-title">${escapeHtml(post.title)}</span>
         <span class="post-meta">${new Date(post.createdAt).toLocaleDateString()}</span>
       </div>
-      <span class="post-status ${post.status}">${post.status === 'draft' ? 'Borrador' : 'Publicado'}</span>
+      <span class="post-status ${post.status}">${post.status === 'draft' ? 'Draft' : 'Published'}</span>
       <div class="post-actions">
-        <button onclick="togglePostStatus('${post.id}')">${post.status === 'draft' ? 'Publicar' : 'Archivar'}</button>
-        <button class="danger" onclick="deletePost('${post.id}')">Eliminar</button>
+        <button onclick="togglePostStatus('${post.id}')">${post.status === 'draft' ? 'Publish' : 'Archive'}</button>
+        <button class="danger" onclick="deletePost('${post.id}')">Delete</button>
       </div>
     `
     list.appendChild(card)

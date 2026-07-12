@@ -9,32 +9,34 @@
 }
 
 :root{
-    --bg:#0C0B09;
-    --bg-deep:#080706;
+    /* Base surfaces built from your $secondary / $tertiary */
+    --bg:#0F0F0F;
+    --bg-deep:#0A0A0A;
 
-    --surface:#151310;
-    --surface2:#1A1712;
-    --surface3:#201C16;
+    --surface:#1c1c1c;
+    --surface2:#232323;
+    --surface3:#2A2A2A;
 
-    --border:#282319;
-    --border-hover:#38311F;
+    --border:#2E2E2E;
+    --border-hover:#3D3D3D;
 
-    --text:#EDE6DA;
-    --text-muted:#9B9082;
-    --text-dim:#615A4E;
+    --text:#F2F1EF;
+    --text-muted:#A8A6A2;
+    --text-dim:#6B6966;
 
-    --clay:#B5652A;
-    --clay-muted:#9C5A2C;
-    --clay-deep:#7A431D;
-    --clay-soft:rgba(181,101,42,.08);
+    /* Brand primary (was --clay) */
+    --clay:#FF4D30;
+    --clay-muted:#FE664C;
+    --clay-deep:#D63A20;
+    --clay-soft:rgba(255,77,48,.10);
 
-    --success-bg:rgba(120,150,102,.08);
-    --success-border:rgba(120,150,102,.20);
-    --success-text:#9BB98A;
+    --success-bg:rgba(40,167,69,.10);
+    --success-border:rgba(40,167,69,.25);
+    --success-text:#5FD37D;
 
-    --error-bg:rgba(178,94,74,.09);
-    --error-border:rgba(178,94,74,.22);
-    --error-text:#CB9482;
+    --error-bg:rgba(220,53,69,.10);
+    --error-border:rgba(220,53,69,.25);
+    --error-text:#F0787F;
 
     --radius:16px;
     --radius-sm:10px;
@@ -57,7 +59,7 @@ body{
 }
 
 ::selection{
-    background:rgba(181,101,42,.22);
+    background:rgba(255,77,48,.25);
     color:#FFF;
 }
 

@@ -1,183 +1,330 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Sign In — Cobs</title>
-  <link rel="stylesheet" href="styles/loginRoot.css">
-  <link rel="stylesheet" href="styles/loginDesign.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In — Cobs</title>
+    <link rel="stylesheet" href="styles/loginRoot.css" />
+    <link rel="stylesheet" href="styles/loginDesign.css" />
+    <link rel="stylesheet" href="styles/toast.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="scene">
+      <div class="ambient-glow"></div>
+      <div class="grain"></div>
+    </div>
 
-  <div class="scene">
-    <div class="ambient-glow"></div>
-    <div class="grain"></div>
-  </div>
+    <div class="main-container">
+      <section class="left-panel">
+        <div class="panel-interior">
+          <div class="hero-content">
+            <h1 class="hero-title">
+              Write without limits.<br />
+              just <em> CREATE</em>
+            </h1>
 
-  <div class="main-container">
-    
-    <section class="left-panel">
-      <div class="panel-interior">
-        
-        <div class="hero-content">
-          <h1 class="hero-title">
-            Write without limits.<br/>
-            just <em> CREATE</em>
-          </h1>
-          
-          <p class="hero-description">
-            Your space to create and connect. No algorithms, no subscriptions. Just you and what you have to say.
-          </p>
+            <p class="hero-description">
+              Your space to create and connect. No algorithms, no subscriptions.
+              Just you and what you have to say.
+            </p>
+          </div>
         </div>
+      </section>
 
-      </div>
-    </section>
+      <section class="right-panel">
+        <div class="auth-box">
+          <nav class="auth-tabs" role="tablist">
+            <button
+              type="button"
+              class="tab-trigger active"
+              id="tab-login"
+              onclick="switchTab('login')"
+              role="tab"
+              aria-selected="true"
+            >
+              Sign In
+            </button>
+            <button
+              type="button"
+              class="tab-trigger"
+              id="tab-register"
+              onclick="switchTab('register')"
+              role="tab"
+              aria-selected="false"
+            >
+              Create Account
+            </button>
+          </nav>
 
-    <section class="right-panel">
-      <div class="auth-box">
+          <form
+            class="auth-panel active"
+            id="panel-login"
+            onsubmit="event.preventDefault()"
+          >
+            <header class="panel-header">
+              <h2 class="panel-title">Welcome Back</h2>
+              <p class="panel-subtitle">
+                Access your workspace to continue creating.
+              </p>
+            </header>
 
-        <nav class="auth-tabs" role="tablist">
-          <button type="button" class="tab-trigger active" id="tab-login" onclick="switchTab('login')" role="tab" aria-selected="true">Sign In</button>
-          <button type="button" class="tab-trigger" id="tab-register" onclick="switchTab('register')" role="tab" aria-selected="false">Create Account</button>
-        </nav>
-
-        <form class="auth-panel active" id="panel-login" onsubmit="event.preventDefault();">
-          <header class="panel-header">
-            <h2 class="panel-title">Welcome Back</h2>
-            <p class="panel-subtitle">Access your workspace to continue creating.</p>
-          </header>
-
-          <div class="input-group" id="f-l-email">
-            <div class="input-wrapper">
-              <input id="l-email" name="email" type="email" placeholder=" "
-                     autocomplete="email" inputmode="email"
-                     oninput="validateEmail('l-email','f-l-email')"
-                     onblur="validateEmail('l-email','f-l-email')"/>
-              <label for="l-email">Email Address</label>
+            <div class="input-group" id="f-l-email">
+              <div class="input-wrapper">
+                <input
+                  id="l-email"
+                  name="email"
+                  type="email"
+                  placeholder=" "
+                  autocomplete="email"
+                  inputmode="email"
+                  oninput="validateEmail('l-email', 'f-l-email')"
+                  onblur="validateEmail('l-email', 'f-l-email')"
+                />
+                <label for="l-email">Email Address</label>
+              </div>
+              <span class="input-error-message" id="e-l-email"></span>
             </div>
-            <span class="input-error-message" id="e-l-email"></span>
-          </div>
 
-          <div class="input-group" id="f-l-pw">
-            <div class="input-wrapper">
-              <input id="l-pw" name="password" type="password" placeholder=" "
-                     class="has-toggle" autocomplete="current-password"
-                     onblur="validateRequired('l-pw','f-l-pw','Please enter your password.')"/>
-              <label for="l-pw">Password</label>
-              <button type="button" class="password-visibility-toggle" onclick="togglePw('l-pw',this)" tabindex="-1" aria-label="Toggle password visibility">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                  <circle cx="12" cy="12" r="3"/>
-                </svg>
+            <div class="input-group" id="f-l-pw">
+              <div class="input-wrapper">
+                <input
+                  id="l-pw"
+                  name="password"
+                  type="password"
+                  placeholder=" "
+                  class="has-toggle"
+                  autocomplete="current-password"
+                  onblur="
+                    validateRequired(
+                      'l-pw',
+                      'f-l-pw',
+                      'Please enter your password.',
+                    )
+                  "
+                />
+                <label for="l-pw">Password</label>
+                <button
+                  type="button"
+                  class="password-visibility-toggle"
+                  onclick="togglePw('l-pw', this)"
+                  tabindex="-1"
+                  aria-label="Toggle password visibility"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+              <span class="input-error-message" id="e-l-pw"></span>
+            </div>
+
+            <button
+              type="button"
+              class="action-button"
+              id="btn-login"
+              onclick="doLogin()"
+            >
+              <span class="button-loader" id="sp-login"></span>
+              <span class="button-text">Sign In</span>
+            </button>
+
+            <div class="status-alert" id="al-login"></div>
+
+            <footer class="panel-footer-switch">
+              Don't have an account?
+              <button
+                type="button"
+                class="inline-switch-link"
+                onclick="switchTab('register')"
+              >
+                Sign up for free
               </button>
+            </footer>
+          </form>
+
+          <form
+            class="auth-panel"
+            id="panel-register"
+            onsubmit="event.preventDefault()"
+          >
+            <header class="panel-header">
+              <h2 class="panel-title">Create Account</h2>
+              <p class="panel-subtitle">
+                Start publishing immediately. No commitment required.
+              </p>
+            </header>
+
+            <div class="input-group" id="f-r-name">
+              <div class="input-wrapper">
+                <input
+                  id="r-name"
+                  name="fullname"
+                  type="text"
+                  placeholder=" "
+                  autocomplete="name"
+                  onblur="
+                    validateRequired(
+                      'r-name',
+                      'f-r-name',
+                      'Full name is required.',
+                    )
+                  "
+                />
+                <label for="r-name">Full Name</label>
+              </div>
+              <span class="input-error-message" id="e-r-name"></span>
             </div>
-            <span class="input-error-message" id="e-l-pw"></span>
-          </div>
 
-          <button type="button" class="action-button" id="btn-login" onclick="doLogin()">
-            <span class="button-loader" id="sp-login"></span>
-            <span class="button-text">Sign In</span>
-          </button>
-
-          <div class="status-alert" id="al-login"></div>
-
-          <footer class="panel-footer-switch">
-            Don't have an account? <button type="button" class="inline-switch-link" onclick="switchTab('register')">Sign up for free</button>
-          </footer>
-        </form>
-
-        <form class="auth-panel" id="panel-register" onsubmit="event.preventDefault();">
-          <header class="panel-header">
-            <h2 class="panel-title">Create Account</h2>
-            <p class="panel-subtitle">Start publishing immediately. No commitment required.</p>
-          </header>
-
-          <div class="input-group" id="f-r-name">
-            <div class="input-wrapper">
-              <input id="r-name" name="fullname" type="text" placeholder=" "
-                     autocomplete="name"
-                     onblur="validateRequired('r-name','f-r-name','Full name is required.')"/>
-              <label for="r-name">Full Name</label>
+            <div class="input-group" id="f-r-email">
+              <div class="input-wrapper">
+                <input
+                  id="r-email"
+                  name="email"
+                  type="email"
+                  placeholder=" "
+                  autocomplete="email"
+                  inputmode="email"
+                  oninput="validateEmail('r-email', 'f-r-email')"
+                  onblur="validateEmail('r-email', 'f-r-email')"
+                />
+                <label for="r-email">Email Address</label>
+              </div>
+              <span class="input-error-message" id="e-r-email"></span>
             </div>
-            <span class="input-error-message" id="e-r-name"></span>
-          </div>
 
-          <div class="input-group" id="f-r-email">
-            <div class="input-wrapper">
-              <input id="r-email" name="email" type="email" placeholder=" "
-                     autocomplete="email" inputmode="email"
-                     oninput="validateEmail('r-email','f-r-email')"
-                     onblur="validateEmail('r-email','f-r-email')"/>
-              <label for="r-email">Email Address</label>
+            <div class="input-group" id="f-r-pw">
+              <div class="input-wrapper">
+                <input
+                  id="r-pw"
+                  name="password"
+                  type="password"
+                  placeholder=" "
+                  class="has-toggle"
+                  autocomplete="new-password"
+                  oninput="onPwInput(this.value)"
+                  onblur="validatePw()"
+                />
+                <label for="r-pw">Password</label>
+                <button
+                  type="button"
+                  class="password-visibility-toggle"
+                  onclick="togglePw('r-pw', this)"
+                  tabindex="-1"
+                  aria-label="Toggle password visibility"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="security-rules-container" id="pw-rules">
+                <div class="security-criterion" id="rule-len">
+                  <div class="criterion-icon-box">
+                    <svg
+                      viewBox="0 0 10 10"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <polyline points="1.5,5 4,7.5 8.5,2.5" />
+                    </svg>
+                  </div>
+                  <span>8 characters minimum</span>
+                </div>
+                <div class="security-criterion" id="rule-up">
+                  <div class="criterion-icon-box">
+                    <svg
+                      viewBox="0 0 10 10"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <polyline points="1.5,5 4,7.5 8.5,2.5" />
+                    </svg>
+                  </div>
+                  <span>One uppercase letter</span>
+                </div>
+                <div class="security-criterion" id="rule-num">
+                  <div class="criterion-icon-box">
+                    <svg
+                      viewBox="0 0 10 10"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <polyline points="1.5,5 4,7.5 8.5,2.5" />
+                    </svg>
+                  </div>
+                  <span>One number</span>
+                </div>
+                <div class="security-criterion" id="rule-sp">
+                  <div class="criterion-icon-box">
+                    <svg
+                      viewBox="0 0 10 10"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <polyline points="1.5,5 4,7.5 8.5,2.5" />
+                    </svg>
+                  </div>
+                  <span>One special symbol</span>
+                </div>
+              </div>
+              <span class="input-error-message" id="e-r-pw"></span>
             </div>
-            <span class="input-error-message" id="e-r-email"></span>
-          </div>
 
-          <div class="input-group" id="f-r-pw">
-            <div class="input-wrapper">
-              <input id="r-pw" name="password" type="password" placeholder=" "
-                     class="has-toggle" autocomplete="new-password"
-                     oninput="onPwInput(this.value)"
-                     onblur="validatePw()"/>
-              <label for="r-pw">Password</label>
-              <button type="button" class="password-visibility-toggle" onclick="togglePw('r-pw',this)" tabindex="-1" aria-label="Toggle password visibility">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                  <circle cx="12" cy="12" r="3"/>
-                </svg>
+            <button
+              type="button"
+              class="action-button"
+              id="btn-reg"
+              onclick="doRegister()"
+            >
+              <span class="button-loader" id="sp-reg"></span>
+              <span class="button-text">Create Account</span>
+            </button>
+
+            <div class="status-alert" id="al-reg"></div>
+
+            <footer class="panel-footer-switch">
+              Already have an account?
+              <button
+                type="button"
+                class="inline-switch-link"
+                onclick="switchTab('login')"
+              >
+                Sign In
               </button>
-            </div>
-            
-            <div class="security-rules-container" id="pw-rules">
-              <div class="security-criterion" id="rule-len">
-                <div class="criterion-icon-box">
-                  <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg>
-                </div>
-                <span>8 characters minimum</span>
-              </div>
-              <div class="security-criterion" id="rule-up">
-                <div class="criterion-icon-box">
-                  <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg>
-                </div>
-                <span>One uppercase letter</span>
-              </div>
-              <div class="security-criterion" id="rule-num">
-                <div class="criterion-icon-box">
-                  <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg>
-                </div>
-                <span>One number</span>
-              </div>
-              <div class="security-criterion" id="rule-sp">
-                <div class="criterion-icon-box">
-                  <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg>
-                </div>
-                <span>One special symbol</span>
-              </div>
-            </div>
-            <span class="input-error-message" id="e-r-pw"></span>
-          </div>
+            </footer>
+          </form>
+        </div>
+      </section>
+    </div>
 
-          <button type="button" class="action-button" id="btn-reg" onclick="doRegister()">
-            <span class="button-loader" id="sp-reg"></span>
-            <span class="button-text">Create Account</span>
-          </button>
-
-          <div class="status-alert" id="al-reg"></div>
-
-          <footer class="panel-footer-switch">
-            Already have an account? <button type="button" class="inline-switch-link" onclick="switchTab('login')">Sign In</button>
-          </footer>
-        </form>
-
-      </div>
-    </section>
-
-  </div>
-
-  <script src="auth.js"></script>
-  <script src="scripts/login.js"></script>
-</body>
+    <script src="auth.js"></script>
+    <script src="scripts/login.js"></script>
+  </body>
 </html>

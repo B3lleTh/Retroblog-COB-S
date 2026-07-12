@@ -1,24 +1,25 @@
 :root {
-  /* High-Contrast Premium Architecture Palette */
-  --bg-main: #0a0a0a;
-  --bg-surface: #121212;
-  --bg-surface-elevated: #1a1a1a;
-  
+  /* Brand palette */
+  --bg-main: #0F0F0F;
+  --bg-surface: #1c1c1c;
+  --bg-surface-elevated: #232323;
+
   --border-primary: rgba(255, 255, 255, 0.08);
-  --border-active: rgba(255, 255, 255, 0.3);
+  --border-active: #FF4D30;
   --border-error: #ff453a;
-  
+
   --text-primary: #ffffff;
   --text-secondary: #8e8e93;
   --text-muted: #48484a;
-  --text-link: #ffffff;
-  
-  /* Precision Structural Geometries */
+  --text-link: #FF4D30;
+
+  --primary: #FF4D30;
+  --primary-hover: #FE664C;
+
   --radius-sm: 2px;
   --radius-md: 4px;
   --font-display: 'Syne', sans-serif;
   --font-sans: 'Inter', sans-serif;
-  
-  /* Custom High-Fidelity Interpolation Curve */
+
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
