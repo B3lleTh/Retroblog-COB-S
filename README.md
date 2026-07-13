@@ -11,7 +11,7 @@ Ecosistema modular y escalable para **COB-S**. La plataforma está dividida en m
 ## 📂 Estructura del Ecosistema
 
 ```text
-Retroblog-COB-S/
+COB-S/
 ├── auth-service/         # Microservicio de Autenticación y Criptografía
 │   ├── prisma/           # Modelado y migraciones de PostgreSQL con Prisma ORM
 │   │   ├── migrations/   # Historial de migraciones del sistema
