@@ -1,4 +1,4 @@
-# 🌐 Retroblog COB-S (Ecosistema de Microservicios)
+# 🌐 COB-S (Ecosistema de Microservicios)
 
 [![Architecture](https://img.shields.io/badge/Architecture-Microservices%20%2F%20API%20Gateway-indigo)](#)
 [![Backend Stack](https://img.shields.io/badge/Stack-Node.js%20%7C%20Prisma%20%7C%20Express-cyan)](#)
