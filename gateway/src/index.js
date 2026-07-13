@@ -15,7 +15,7 @@ app.use(cors({
     }
     callback(new Error('Not allowed by CORS'))
   },
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }))
 
@@ -43,6 +43,22 @@ app.use('/auth', createProxyMiddleware({
     error: (err, req, res) => {
       console.error('[Gateway] Error al conectar con auth-service:', err.message)
       res.status(503).json({ error: 'Servicio de autenticación no disponible.' })
+    }
+  }
+}))
+
+// ── Ruta PÚBLICA de blog (lectura de posts publicados, sin JWT) ─────────────
+// IMPORTANTE: debe ir ANTES de app.use('/blog', verifyToken, ...) porque
+// Express matchea por prefijo — si esta ruta fuera después, nunca se
+// alcanzaría (la ruta protegida de abajo ya habría capturado /blog/public/*).
+app.use('/blog/public', createProxyMiddleware({
+  target: process.env.BLOG_SERVICE_URL,
+  changeOrigin: true,
+  pathRewrite: (path) => '/blog/public' + path,
+  on: {
+    error: (err, req, res) => {
+      console.error('[Gateway] Error al conectar con blog-service (public):', err.message)
+      res.status(503).json({ error: 'Servicio de blog no disponible.' })
     }
   }
 }))
