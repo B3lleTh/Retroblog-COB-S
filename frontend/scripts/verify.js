@@ -119,7 +119,7 @@ let userEmail = ''
       hideAlert()
 
       if (code.length < 6) {
-        showAlert('Ingresa los 6 dígitos del código.', 'err')
+        showAlert('Enter the 6 digits of the code.', 'err')
         return
       }
 
@@ -135,7 +135,7 @@ let userEmail = ''
         const data = await res.json()
 
         if (!res.ok) {
-          showAlert(data.error || 'Código incorrecto.', 'err')
+          showAlert(data.error || 'Incorrect code.', 'err')
           clearOtp()
           return
         }
@@ -143,7 +143,7 @@ let userEmail = ''
         // El backend ahora devuelve accessToken/refreshToken/user tras verificar
         Auth.saveSession(data)
 
-        showAlert('¡Cuenta verificada! Redirigiendo al Dashboard', 'ok')
+        showAlert('Verified account! Redirecting to the Dashboard', 'ok')
         sessionStorage.removeItem('bp_pending_email')
 
         setTimeout(() => {
@@ -151,7 +151,7 @@ let userEmail = ''
         }, 1800)
 
       } catch {
-        showAlert('No se pudo conectar con el servidor.', 'err')
+        showAlert('Could not connect to the server.', 'err')
       } finally {
         setLoading(false)
       }
@@ -173,16 +173,16 @@ let userEmail = ''
         const data = await res.json()
 
         if (!res.ok) {
-          showAlert(data.error || 'No se pudo reenviar el código.', 'err')
+          showAlert(data.error || 'The code could not be forwarded.', 'err')
           return
         }
 
-        showAlert('Código reenviado. Revisa tu email.', 'ok')
+        showAlert('Forwarded code. Check your email.', 'ok')
         clearOtp()
         startResendCooldown(60)
 
       } catch {
-        showAlert('No se pudo conectar con el servidor.', 'err')
+        showAlert('Could not connect to the server.', 'err')
       }
     }
 
@@ -193,11 +193,11 @@ let userEmail = ''
       timer.style.display = 'inline'
 
       let remaining = seconds
-      timer.textContent = `Reenviar en ${remaining}s`
+      timer.textContent = `Forward to ${remaining}s`
 
       resendCooldown = setInterval(() => {
         remaining--
-        timer.textContent = `Reenviar en ${remaining}s`
+        timer.textContent = `Forward to ${remaining}s`
         if (remaining <= 0) {
           clearInterval(resendCooldown)
           resendCooldown = null

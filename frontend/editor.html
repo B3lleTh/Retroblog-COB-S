@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>COB'S - Editor</title>
+    <link rel="stylesheet" href="/css/style.css"/>
+    <link rel="stylesheet" href="styles/toast.css">
+    <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/42.0.0/ckeditor5.css" crossorigin>
+  </head>
+  <body>
+    <header class="editor-topbar">
+      <div class="topbar-left">
+        <a href="dashboard.html" class="back-link" aria-label="Volver al dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </a>
+
+        <div class="logo-mark">
+          <img src="/images/cobs-logo.png" alt="Logo de cob's">
+        </div>
+
+        <span class="save-status"><span class="dot"></span>Automatically saved</span>
+      </div>
+
+      <div class="topbar-actions">
+  <button class="btn btn-ghost" id="btn-preview">
+    <div class="icon icon-eye"></div>
+    <span class="label">live Preview</span>
+  </button>
+
+  <button class="btn btn-ghost" id="btn-save-draft" hidden>
+    Save Changes
+  </button>
+
+  <button class="btn btn-coral" id="btn-publish">
+    Publish
+    <div class="icon">
+      <span class="icon-arrow-up-right"></span>
+    </div>
+  </button>
+</div>
+
+    </header>
+
+    <main class="editor-main">
+      <div class="editor-layout">
+        <section class="editor-wrap">
+          <div class="title-field">
+            <input
+              type="text"
+              id="titulo"
+              class="title-input"
+              placeholder="Título de tu publicación"
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="editor-field">
+            <div id="quill-editor"></div>
+            <div class="editor-footer">
+              <span class="char-count" id="char-count">0 characters</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="post-settings">
+          <div class="post-settings__header">
+            <h2>Post Settings</h2>
+          </div>
+          <p class="post-settings__desc">
+            Set up your story metadata, manage categories to organize your feed, and customize the visual appearance of the cover.
+          </p>
+
+          <div class="post-settings__section">
+            <span class="post-settings__label">Cover image</span>
+            <div class="cover-dropzone" id="cover-dropzone">
+              <input type="file" id="cover-file-input" accept="image/*" hidden>
+
+              <img id="cover-preview" class="cover-dropzone__preview" alt="Portada seleccionada" hidden>
+
+              <button type="button" class="cover-dropzone__remove" id="cover-remove-btn" aria-label="Quitar portada" hidden>✕</button>
+
+              <div class="cover-dropzone__icon" id="cover-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+              </div>
+              <div class="cover-dropzone__copy" id="cover-copy">
+                <span class="cover-dropzone__title">Click to upload</span>
+              </div>
+            </div>
+            <span class="cover-dropzone__error" id="cover-error" hidden></span>
+            <div class="cover-dropzone__actions">
+              <button class="btn-tag" id="btn-upload">Upload</button>
+              <button class="btn-tag" id="btn-unsplash">Unsplash</button>
+            </div>
+          </div>
+
+          <div class="post-settings__section">
+            <span class="post-settings__label">Categories and tags</span>
+
+            <div class="tag-list" id="tag-list"></div>
+
+            <div class="tag-input-row">
+              <input
+                type="text"
+                class="tag-input"
+                id="tag-input"
+                placeholder="Nueva categoría..."
+                autocomplete="off"
+              >
+              <button type="button" class="tag-add-btn" id="tag-add-btn" aria-label="Agregar categoría">+</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="unsplash-modal" id="unsplash-modal" hidden>
+        <div class="unsplash-modal__backdrop" id="unsplash-modal-backdrop"></div>
+        <div class="unsplash-modal__panel">
+          <div class="unsplash-modal__header">
+            <input
+              type="text"
+              id="unsplash-search-input"
+              class="unsplash-search-input"
+              placeholder="Buscar fotos en Unsplash..."
+              autocomplete="off"
+            >
+            <button type="button" id="unsplash-modal-close" aria-label="Cerrar">✕</button>
+          </div>
+          <div class="unsplash-modal__grid" id="unsplash-results"></div>
+          <div class="unsplash-modal__footer">
+            Fotos por <a href="https://unsplash.com/?utm_source=cobs&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="scripts/toast.js"></script>
+    <script src="https://cdn.ckeditor.com/ckeditor5/42.0.0/ckeditor5.umd.js" crossorigin></script>
+    <script src="https://cdn.ckeditor.com/ckeditor5/42.0.0/translations/es.umd.js" crossorigin></script>
+    <script src="auth.js"></script>
+    <script src="/scripts/editor.js"></script>
+  </body>
+</html>

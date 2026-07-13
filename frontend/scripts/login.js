@@ -110,7 +110,7 @@ function validateEmail(inputId, fieldId) {
   const val = document.getElementById(inputId).value.trim();
   if (!val) return true; // no mostrar error mientras está vacío
   const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
-  if (!ok) return fieldErr(inputId, fieldId, "Ingresa un email válido.");
+  if (!ok) return fieldErr(inputId, fieldId, "Enter a valid email.");
   return fieldOk(inputId, fieldId);
 }
 
@@ -145,12 +145,12 @@ function onPwInput(val) {
 
 function validatePw() {
   const val = document.getElementById("r-pw").value;
-  if (!val) return fieldErr("r-pw", "f-r-pw", "Ingresa una contraseña.");
+  if (!val) return fieldErr("r-pw", "f-r-pw", "Enter a password.");
   if (!Object.values(RULES).every((fn) => fn(val)))
     return fieldErr(
       "r-pw",
       "f-r-pw",
-      "La contraseña no cumple los requisitos.",
+      "The password does not meet the requirements.",
     );
   return fieldOk("r-pw", "f-r-pw");
 }
@@ -198,10 +198,10 @@ async function doLogin() {
   const pwVal = document.getElementById("l-pw").value;
 
   const emailOk = validateEmail("l-email", "f-l-email");
-  const pwOk = validateRequired("l-pw", "f-l-pw", "Ingresa tu contraseña.");
+  const pwOk = validateRequired("l-pw", "f-l-pw", "Enter your password.");
 
-  if (!emailVal) fieldErr("l-email", "f-l-email", "El email es requerido.");
-  if (!pwVal) fieldErr("l-pw", "f-l-pw", "Ingresa tu contraseña.");
+  if (!emailVal) fieldErr("l-email", "f-l-email", "Email is required.");
+  if (!pwVal) fieldErr("l-pw", "f-l-pw", "Enter your password.");
 
   if (!emailVal || !pwVal) {
     showToast("Missing fields — fill in your email and password to continue");
@@ -215,13 +215,13 @@ async function doLogin() {
       password: pwVal,
     });
     if (!ok) {
-      showAlert("al-login", data.error || "No se pudo iniciar sesión.", "err");
+      showAlert("al-login", data.error || "Could not log in.", "err");
       return;
     }
     Auth.saveSession(data);
     window.location.href = "dashboard.html";
   } catch {
-    showAlert("al-login", "No se pudo conectar con el servidor.", "err");
+    showAlert("al-login", "Could not connect to the server.", "err");
   } finally {
     setLoading("btn-login", "sp-login", false);
   }
@@ -239,17 +239,17 @@ async function doRegister() {
 
   const n = nameVal
     ? fieldOk("r-name", "f-r-name")
-    : fieldErr("r-name", "f-r-name", "El nombre es requerido.");
+    : fieldErr("r-name", "f-r-name", "The name is required.");
   const e = emailVal
     ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)
       ? fieldOk("r-email", "f-r-email")
-      : fieldErr("r-email", "f-r-email", "Ingresa un email válido.")
-    : fieldErr("r-email", "f-r-email", "El email es requerido.");
+      : fieldErr("r-email", "f-r-email", "Enter a valid email.")
+    : fieldErr("r-email", "f-r-email", "Email is required.");
   const p = pwVal
     ? pwAllOk()
       ? fieldOk("r-pw", "f-r-pw")
-      : fieldErr("r-pw", "f-r-pw", "La contraseña no cumple los requisitos.")
-    : fieldErr("r-pw", "f-r-pw", "Ingresa una contraseña.");
+      : fieldErr("r-pw", "f-r-pw", "The password does not meet the requirements.")
+    : fieldErr("r-pw", "f-r-pw", "Enter a password.");
 
   if (!n || !e || !p) {
     if (pwVal) document.getElementById("pw-rules").classList.add("visible");
@@ -265,16 +265,16 @@ async function doRegister() {
       password: pwVal,
     });
     if (!ok) {
-      showAlert("al-reg", data.error || "No se pudo crear la cuenta.", "err");
+      showAlert("al-reg", data.error || "The account could not be created.", "err");
       return;
     }
-    showAlert("al-reg", "Cuenta creada. Revisa tu email para el código.", "ok");
+    showAlert("al-reg", "Account created. Check your email for the code.", "ok");
     sessionStorage.setItem("bp_pending_email", emailVal);
     setTimeout(() => {
       window.location.href = "verify.html";
     }, 1800);
   } catch {
-    showAlert("al-reg", "No se pudo conectar con el servidor.", "err");
+    showAlert("al-reg", "Could not connect to the server.", "err");
   } finally {
     setLoading("btn-reg", "sp-reg", false);
   }

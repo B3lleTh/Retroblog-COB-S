@@ -10,7 +10,7 @@ const verifyToken = (req, res, next) => {
 
   // Espera formato: "Bearer <token>"
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    return res.status(401).json({ error: 'Token requerido.' })
+    return res.status(401).json({ error: 'Required token.' })
   }
 
   const token = authHeader.split(' ')[1]
@@ -21,9 +21,9 @@ const verifyToken = (req, res, next) => {
     next()
   } catch (err) {
     if (err.name === 'TokenExpiredError') {
-      return res.status(401).json({ error: 'Token expirado. Renueva tu sesión.' })
+      return res.status(401).json({ error: 'Expired token. Renew your session.' })
     }
-    return res.status(401).json({ error: 'Token inválido.' })
+    return res.status(401).json({ error: 'Invalid token.' })
   }
 }
 

@@ -7,65 +7,120 @@ const verifyToken = require('./middleware/verifyToken')
 
 const app = express()
 
-// CORS: mismos orígenes que el auth-service
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(origin)) {
+    if (!origin || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
       return callback(null, true)
     }
     callback(new Error('Not allowed by CORS'))
   },
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }))
 
-// NOTA: NO usamos express.json() global aquí.
-// http-proxy-middleware necesita el body crudo (raw stream) para reenviarlo
-// a auth-service/blog-service; si express.json() lo parsea antes, el stream
-// queda vacío y la request se cuelga sin nunca llegar al servicio destino.
-
-// Rate limiting global: 100 requests por 15 min por IP
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 100,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { error: 'Demasiadas peticiones. Espera un momento.' }
+  message: { error: 'Too many requests. Wait a moment.' }
 })
 app.use(limiter)
 
-// ── Rutas PÚBLICAS de auth (sin JWT) ─────────────────────────────────────────
+// ── /auth (público, sin JWT) ─────────────────────────────────────────
 app.use('/auth', createProxyMiddleware({
   target: process.env.AUTH_SERVICE_URL,
   changeOrigin: true,
   pathRewrite: (path) => '/auth' + path,
   on: {
     error: (err, req, res) => {
-      console.error('[Gateway] Error al conectar con auth-service:', err.message)
-      res.status(503).json({ error: 'Servicio de autenticación no disponible.' })
+      console.error('[Gateway] auth-service:', err.message)
+      res.status(503).json({ error: 'Authentication service not available.' })
     }
   }
 }))
 
-// ── Rutas PROTEGIDAS de blog (requieren JWT válido) ───────────────────────────
-app.use('/blog', verifyToken, createProxyMiddleware({
+// ── /blog/public (sin JWT) ───────────────────────────────────────────
+app.use('/blog/public', createProxyMiddleware({
   target: process.env.BLOG_SERVICE_URL,
   changeOrigin: true,
-  pathRewrite: (path) => '/blog' + path,
+  pathRewrite: (path) => '/blog/public' + path,
+  on: {
+    error: (err, req, res) => {
+      console.error('[Gateway] blog-service (public):', err.message)
+      res.status(503).json({ error: 'Blog service not available.' })
+    }
+  }
+}))
+
+app.use('/blog/uploads', verifyToken, createProxyMiddleware({
+  target: process.env.BLOG_SERVICE_URL,
+  changeOrigin: true,
+  pathRewrite: (path) => '/blog/uploads' + path,
   on: {
     proxyReq: (proxyReq, req) => {
-      // Pasar identidad del usuario verificado al servicio interno
       proxyReq.setHeader('x-user-id', req.user.userId)
       proxyReq.setHeader('x-user-email', req.user.email)
     },
     error: (err, req, res) => {
-      console.error('[Gateway] Error al conectar con blog-service:', err.message)
-      res.status(503).json({ error: 'Servicio de blog no disponible.' })
+      console.error('[Gateway] blog-service (uploads):', err.message)
+      res.status(503).json({ error: 'Blog service not available.' })
     }
   }
 }))
 
-// Health check
+// ── /blog/layouts (protegido) — DEBE ir antes del /blog genérico ────
+app.use('/blog/layouts', verifyToken, createProxyMiddleware({
+  target: process.env.BLOG_SERVICE_URL,
+  changeOrigin: true,
+  pathRewrite: (path) => '/blog/layouts' + path,
+  on: {
+    proxyReq: (proxyReq, req) => {
+      proxyReq.setHeader('x-user-id', req.user.userId)
+      proxyReq.setHeader('x-user-email', req.user.email)
+    },
+    error: (err, req, res) => {
+      console.error('[Gateway] blog-service (layouts):', err.message)
+      res.status(503).json({ error: 'Blog service not available.' })
+    }
+  }
+}))
+
+// ── /blog/blogs (protegido) — usado directamente por editor.js ──────
+// DEBE ir antes del /blog genérico, mismo motivo que /blog/layouts
+app.use('/blog/blogs', verifyToken, createProxyMiddleware({
+  target: process.env.BLOG_SERVICE_URL,
+  changeOrigin: true,
+  pathRewrite: (path) => '/blog/blogs' + path,
+  on: {
+    proxyReq: (proxyReq, req) => {
+      proxyReq.setHeader('x-user-id', req.user.userId)
+      proxyReq.setHeader('x-user-email', req.user.email)
+    },
+    error: (err, req, res) => {
+      console.error('[Gateway] blog-service (blogs):', err.message)
+      res.status(503).json({ error: 'Blog service not available.' })
+    }
+  }
+}))
+
+// ── /blog (protegido, genérico — va AL FINAL de todos los /blog/*) ──
+app.use('/blog', verifyToken, createProxyMiddleware({
+  target: process.env.BLOG_SERVICE_URL,
+  changeOrigin: true,
+  pathRewrite: (path) => '/blog/blogs' + path,
+  on: {
+    proxyReq: (proxyReq, req) => {
+      proxyReq.setHeader('x-user-id', req.user.userId)
+      proxyReq.setHeader('x-user-email', req.user.email)
+    },
+    error: (err, req, res) => {
+      console.error('[Gateway] blog-service:', err.message)
+      res.status(503).json({ error: 'Blog service not available.' })
+    }
+  }
+}))
+
 app.get('/health', (_, res) => res.json({
   status: 'ok',
   service: 'gateway',
@@ -76,13 +131,12 @@ app.get('/health', (_, res) => res.json({
   }
 }))
 
-// Ruta no encontrada
 app.use((req, res) => {
-  res.status(404).json({ error: `Ruta no encontrada: ${req.method} ${req.path}` })
+  res.status(404).json({ error: `Route not found: ${req.method} ${req.path}` })
 })
 
 const PORT = process.env.PORT || 3000
 
 app.listen(PORT, () => {
-  console.log(`✅ Gateway corriendo en http://localhost:${PORT}`)
+  console.log(`Gateway running in http://localhost:${PORT}`)
 })

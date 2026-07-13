@@ -6,7 +6,7 @@ const authRoutes = require('./routes/auth.routes')
 const app = express()
 
 // CORS: permite peticiones del frontend local
-// En producción reemplaza los orígenes con tu dominio real
+// Para prod reemplazar los orígenes con dominio 
 app.use(cors({
   origin: (origin, callback) => {
     // Permite cualquier puerto en localhost/127.0.0.1 (dev) y requests sin origin (Postman)
@@ -23,11 +23,11 @@ app.use(express.json())
 
 app.use('/auth', authRoutes)
 
-// Health check para monitoreo y para que el Gateway sepa si está vivo
+// Health check para monitoreo y para que el Gateway sepa si esta vivo
 app.get('/health', (_, res) => res.json({ status: 'ok', service: 'auth', timestamp: new Date() }))
 
 const PORT = process.env.PORT || 3001
 
 app.listen(PORT, () => {
-  console.log(`✅ Auth service corriendo en http://localhost:${PORT}`)
+  console.log(`Auth service running in http://localhost:${PORT}`)
 })

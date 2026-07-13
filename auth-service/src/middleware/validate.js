@@ -14,35 +14,35 @@ const validate = (req, res, next) => {
 const registerRules = [
   body('name')
     .trim()
-    .notEmpty().withMessage('El nombre es requerido')
-    .isLength({ max: 100 }).withMessage('El nombre es demasiado largo'),
+    .notEmpty().withMessage('The name is required')
+    .isLength({ max: 100 }).withMessage('The name is too long'),
   body('email')
-    .isEmail().withMessage('Email inválido')
+    .isEmail().withMessage('Invalid email')
     .normalizeEmail(),
   body('password')
-    .isLength({ min: 8 }).withMessage('La contraseña debe tener al menos 8 caracteres')
+    .isLength({ min: 8 }).withMessage('The password must be at least 8 characters.')
 ]
 
 const loginRules = [
   body('email')
-    .isEmail().withMessage('Email inválido')
+    .isEmail().withMessage('Invalid email')
     .normalizeEmail(),
   body('password')
-    .notEmpty().withMessage('La contraseña es requerida')
+    .notEmpty().withMessage('Password is required')
 ]
 
 const verifyRules = [
   body('email')
-    .isEmail().withMessage('Email inválido')
+    .isEmail().withMessage('Invalid email')
     .normalizeEmail(),
   body('code')
-    .isLength({ min: 6, max: 6 }).withMessage('El código debe tener 6 dígitos')
-    .isNumeric().withMessage('El código solo debe contener números')
+    .isLength({ min: 6, max: 6 }).withMessage('The code must be 6 digits.')
+    .isNumeric().withMessage('The code should only contain numbers')
 ]
 
 const resendRules = [
   body('email')
-    .isEmail().withMessage('Email inválido')
+    .isEmail().withMessage('Invalid email')
     .normalizeEmail()
 ]
 

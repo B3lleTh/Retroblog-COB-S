@@ -92,96 +92,108 @@ async function doLogout() {
   window.location.href = 'login.html'
 }
 
-// ── Workspace: posts (localStorage por ahora, mientras no exista blog-service) ──
-function getPostsKey() {
-  return `bp_posts_${user ? user.id : 'anon'}`
+async function loadPosts() {
+  try {
+    const blogs = await BlogAPI.getMyBlogs();
+    renderPosts(blogs);
+    updateStats(blogs);
+  } catch (err) {
+    showToast(err.data?.error || 'Could not load your posts.');
+  }
 }
 
-function loadPosts() {
-  const posts = JSON.parse(localStorage.getItem(getPostsKey()) || '[]')
-  renderPosts(posts)
-  updateStats(posts)
+async function createPost() {
+  const input = document.getElementById('post-title-input');
+  const title = input.value.trim();
+
+  if (!title) {
+    showToast('Please enter a title before creating a post.');
+    input.focus();
+    return;
+  }
+
+  try {
+    await BlogAPI.createBlog({ title });
+    input.value = '';
+    showToast('Post created successfully.', 'success');
+    loadPosts();
+  } catch (err) {
+    if (err.status === 403) {
+      showToast(err.data?.error || 'You reached your blog limit.');
+    } else {
+      showToast(err.data?.error || 'Could not create the post.');
+    }
+  }
 }
 
-function savePosts(posts) {
-  localStorage.setItem(getPostsKey(), JSON.stringify(posts))
+async function togglePostStatus(id, currentStatus) {
+  try {
+    const newStatus = currentStatus === 'draft' ? 'published' : 'draft';
+    await BlogAPI.updateBlog(id, { status: newStatus });
+    showToast(newStatus === 'published' ? 'Post published successfully.' : 'Post archived.', 'success');
+    loadPosts();
+  } catch (err) {
+    showToast(err.data?.error || 'Could not update the post status.');
+  }
 }
 
-function createPost() {
-  const input = document.getElementById('post-title-input')
-  const title = input.value.trim()
-  if (!title) return
-
-  const posts = JSON.parse(localStorage.getItem(getPostsKey()) || '[]')
-  posts.unshift({
-    id: crypto.randomUUID(),
-    title,
-    status: 'draft',
-    createdAt: new Date().toISOString()
-  })
-
-  savePosts(posts)
-  input.value = ''
-  renderPosts(posts)
-  updateStats(posts)
+async function deletePost(id) {
+  try {
+    await BlogAPI.deleteBlog(id);
+    showToast('Post deleted successfully.', 'success');
+    loadPosts();
+  } catch (err) {
+    showToast(err.data?.error || 'Could not delete the post.');
+  }
 }
 
-function togglePostStatus(id) {
-  const posts = JSON.parse(localStorage.getItem(getPostsKey()) || '[]')
-  const post = posts.find(p => p.id === id)
-  if (!post) return
-  post.status = post.status === 'draft' ? 'published' : 'draft'
-  savePosts(posts)
-  renderPosts(posts)
-  updateStats(posts)
-}
-
-function deletePost(id) {
-  let posts = JSON.parse(localStorage.getItem(getPostsKey()) || '[]')
-  posts = posts.filter(p => p.id !== id)
-  savePosts(posts)
-  renderPosts(posts)
-  updateStats(posts)
+function editPost(id) {
+  window.location.href = `/editor?blogId=${id}`;
 }
 
 function renderPosts(posts) {
-  const list = document.getElementById('post-list')
-  const empty = document.getElementById('empty-state')
+  const list = document.getElementById('post-list');
+  const empty = document.getElementById('empty-state');
+  list.innerHTML = '';
 
-  list.innerHTML = ''
-
-  if (posts.length === 0) {
-    empty.classList.add('show')
-    return
+  if (!posts || posts.length === 0) {
+    empty.classList.add('show');
+    return;
   }
-  empty.classList.remove('show')
+  empty.classList.remove('show');
 
   posts.forEach(post => {
-    const card = document.createElement('div')
-    card.className = 'post-card'
+    const card = document.createElement('div');
+    card.className = 'post-card';
+   const thumbHtml = post.cover_url
+      ? `<img src="${post.cover_url}" class="post-thumb" alt="" loading="lazy">`
+      : `<div class="post-thumb post-thumb--empty">No cover</div>`;
+
     card.innerHTML = `
+      ${thumbHtml}
       <div class="post-info">
         <span class="post-title">${escapeHtml(post.title)}</span>
-        <span class="post-meta">${new Date(post.createdAt).toLocaleDateString()}</span>
+        <span class="post-meta">${new Date(post.created_at).toLocaleDateString()}</span>
       </div>
       <span class="post-status ${post.status}">${post.status === 'draft' ? 'Draft' : 'Published'}</span>
       <div class="post-actions">
-        <button onclick="togglePostStatus('${post.id}')">${post.status === 'draft' ? 'Publish' : 'Archive'}</button>
+        <button onclick="editPost('${post.id}')">Edit</button>
+        <button onclick="togglePostStatus('${post.id}', '${post.status}')">${post.status === 'draft' ? 'Publish' : 'Archive'}</button>
         <button class="danger" onclick="deletePost('${post.id}')">Delete</button>
       </div>
-    `
-    list.appendChild(card)
-  })
+    `;
+    list.appendChild(card);
+  });
 }
 
 function updateStats(posts) {
-  document.getElementById('stat-total').textContent = posts.length
-  document.getElementById('stat-published').textContent = posts.filter(p => p.status === 'published').length
-  document.getElementById('stat-drafts').textContent = posts.filter(p => p.status === 'draft').length
+  document.getElementById('stat-total').textContent = posts.length;
+  document.getElementById('stat-published').textContent = posts.filter(p => p.status === 'published').length;
+  document.getElementById('stat-drafts').textContent = posts.filter(p => p.status === 'draft').length;
 }
 
 function escapeHtml(str) {
-  const div = document.createElement('div')
-  div.textContent = str
-  return div.innerHTML
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
 }

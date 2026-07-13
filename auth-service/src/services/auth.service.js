@@ -32,7 +32,7 @@ const register = async ({ email, password, name }) => {
 
   await sendVerificationEmail(email, name, code)
 
-  return { message: 'Registro exitoso. Revisa tu email para verificar tu cuenta.' }
+  return { message: 'Successful registration. Check your email to verify your account.' }
 }
 
 // ─── VERIFICAR EMAIL ──────────────────────────────────────────────────────────
@@ -67,7 +67,7 @@ const verifyEmail = async ({ email, code }) => {
   })
 
   return {
-    message: 'Email verificado exitosamente.',
+    message: 'Email successfully verified.',
     accessToken,
     refreshToken,
     user: { id: user.id, email: user.email, name: user.name }
@@ -143,11 +143,11 @@ const refreshAccessToken = async (refreshToken) => {
 
 // ─── LOGOUT ───────────────────────────────────────────────────────────────────
 const logout = async (refreshToken) => {
-  if (!refreshToken) return { message: 'Sesión cerrada' }
+  if (!refreshToken) return { message: 'Closed session.' }
   // Borrar el refresh token de DB (revocarlo)
   // El access token expira solo en 15 min
   await prisma.refreshToken.deleteMany({ where: { token: refreshToken } })
-  return { message: 'Sesión cerrada correctamente.' }
+  return { message: 'Session closed correctly.' }
 }
 
 // ─── REENVIAR CÓDIGO OTP ──────────────────────────────────────────────────────
@@ -172,7 +172,7 @@ const resendCode = async ({ email }) => {
 
   await sendVerificationEmail(email, user.name, code)
 
-  return { message: 'Código reenviado. Revisa tu email.' }
+  return { message: 'Forwarded code. Check your email.' }
 }
 
 module.exports = { register, verifyEmail, login, refreshAccessToken, logout, resendCode }
