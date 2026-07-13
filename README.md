@@ -168,3 +168,49 @@ Ecosistema modular y escalable para **COB-S**. La plataforma está dividida en m
 │   └── package.json
 ├── .gitignore
 └── README.md
+
+### 3. Configurar el Gateway (`gateway`)
+ 
+```bash
+cd ../gateway
+npm install
+```
+ 
+Crea un archivo `.env` en `gateway/` con las variables necesarias, por ejemplo:
+ 
+```env
+PORT=4000
+AUTH_SERVICE_URL="http://localhost:4001"
+JWT_SECRET="tu_clave_secreta"
+```
+ 
+> Nota: `JWT_SECRET` debe coincidir con el usado en `auth-service` para que la verificación perimetral de JWT funcione correctamente.
+ 
+Levanta el gateway:
+ 
+```bash
+npm start
+```
+ 
+### 4. Configurar el Frontend
+ 
+El frontend es estático (HTML/JS), no requiere instalación de dependencias. Puedes servirlo con cualquier servidor estático, por ejemplo:
+ 
+```bash
+cd ../frontend
+npx serve .
+```
+ 
+Asegúrate de que `auth.js` apunte a la URL correcta del Gateway (por defecto `http://localhost:4000`).
+ 
+### 5. Orden de arranque recomendado
+ 
+1. PostgreSQL
+2. `auth-service`
+3. `gateway`
+4. `frontend`
+### 6. Verificación
+ 
+- Accede a `index.html` desde el navegador.
+- Prueba el registro/login desde `login.html`.
+- Verifica que el `dashboard.html` cargue datos autenticados correctamente a través del Gateway.
