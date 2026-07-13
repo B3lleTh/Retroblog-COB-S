@@ -1,0 +1,30 @@
+.preview-banner {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+
+  padding: 12px 24px;
+
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.preview-banner__label {
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-primary);
+  letter-spacing: 0.01em;
+}
+
+.preview-banner__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
